@@ -1,0 +1,33 @@
+{
+  "name": "los-document-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "migrate": "ts-node --transpile-only ../../shared/libs/src/migrate.ts ./migrations",
+    "build": "tsc -p tsconfig.json",
+    "outbox:dev": "ts-node-dev --respawn --transpile-only src/publisher.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@los/shared-libs": "workspace:*",
+    "express": "^4.21.2",
+    "multer": "1.4.5-lts.2",
+    "pg": "^8.12.0",
+    "uuid": "^9.0.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "4",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.10.0",
+    "@types/uuid": "^9.0.8",
+    "@vitest/coverage-v8": "^1.6.1",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.6.3",
+    "vitest": "^1.6.1"
+  }
+}
